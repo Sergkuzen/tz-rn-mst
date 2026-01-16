@@ -1,50 +1,57 @@
-# Welcome to your Expo app 👋
+# TaskManager App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Приложение для управления задачами с онбордингом и подпиской.
 
-## Get started
+## Начать
 
-1. Install dependencies
+1. Установка зависимостей
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Запуск приложения
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Архитектура
+- React Native + Expo — мобильные и веб-версии
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- Компонентная структура:
+- - OnboardingWrapper
+- - Button
 
-## Get a fresh project
+- Навигация: expo-router
+- Состояние: локальное через useState
+- Платформо-зависимые уведомления: alert для веба, Alert для девайсов
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+## Структура проекта
+```
+src/
+├─ app/
+│   ├─ onboarding/
+│   │   ├─ index.tsx       # первый экран онбординга
+│   │   ├─ second.tsx      # второй экран
+│   │─ _layout.txs             # обертка для приложения с настройками
+│   ├─ paywall.tsx          # покупка подписки
+│   └─ index.tsx             # главный экран приложения
+├─ components/
+│   ├─ onboarding-wrapper.tsx
+│   └─ button.tsx
+├─ constants/
+│   └─ theme.ts             # цвета, размеры шрифтов, отступы
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Что бы улучшил при большем времени
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Проектировал бы по методологии FSD для масштабируемости
+- Улучшил бы дизайн, добавил качественные картинки и иллюстрации
+- Подключил бы реальные платежи (IAP / StoreKit / Google Billing)
+- Добавил бы free trial и восстановление подписки
+- Расширил бы онбординг с анимациями и интерактивными элементами
+- Сделал бы drag & drop для задач и прогресс-бар
+- Подключил бы тёмную/светлую тему
+- Написал unit-тесты и E2E-тесты
